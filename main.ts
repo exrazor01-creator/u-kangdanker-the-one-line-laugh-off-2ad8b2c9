@@ -31,6 +31,14 @@ function main(): void {
       throw new Error("entry must not contain control characters");
     }
   }
+  // A joke line must read as words, not punctuation alone, and must not
+  // carry an accidental double space from editing.
+  if (!/[A-Za-z]/.test(line)) {
+    throw new Error("entry must contain at least one letter");
+  }
+  if (line.includes("  ")) {
+    throw new Error("entry must not contain consecutive spaces");
+  }
 
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", line, "utf8");
